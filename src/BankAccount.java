@@ -1,16 +1,36 @@
 public class BankAccount {
     private int id;
-    private int ownerId;
+    private Customer owner;
     private double balance;
 
-    public BankAccount(int id, int ownerId, double balance) {
-        this.id = id;
-        this.ownerId = ownerId;
-        this.balance = balance;
+    public BankAccount(int id, Customer owner, double balance) {
+        setId(id);
+        setOwner(owner);
+        setBalance(balance);
     }
 
-    // Getters and Setters
 
+    //Functions
+    public void deposit(double amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Deposit amount must be positive");
+        }
+        setBalance(getBalance() + amount);
+    }
+
+    public boolean withdraw(double amount) {
+        if (amount <= 0) {
+            return false;
+        }
+        if (amount > getBalance()) {
+            return false;
+        }
+        setBalance(getBalance() - amount);
+        return true;
+    }
+
+
+    // Getters and Setters
     public int getId() {
         return id;
     }
@@ -19,12 +39,12 @@ public class BankAccount {
         this.id = id;
     }
 
-    public int getOwnerId() {
-        return ownerId;
+    public Customer getOwner() {
+        return owner;
     }
 
-    public void setOwnerId(int ownerId) {
-        this.ownerId = ownerId;
+    public void setOwner(Customer owner) {
+        this.owner = owner;
     }
 
     public double getBalance() {
@@ -37,6 +57,20 @@ public class BankAccount {
 
     @Override
     public String toString() {
-        return "BankAccount{" + "id=" + id + ", ownerId=" + ownerId + ", balance=" + balance + "}";
+        return "BankAccount{" + "id=" + id + ", ownerId=" + owner.getId() + ", balance=" + balance + "}";
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null) return false;
+        if (!(obj instanceof BankAccount other)) return false; // изменено
+
+        return id == other.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.valueOf(id).hashCode();
     }
 }
