@@ -11,7 +11,7 @@ public class SavingsAccount extends BankAccount {
     // Functions
     public double CalculateInterestRate() {
         return getBalance() * interestRate / 100;
-    }
+    } 
 
 
     // Getters and Setters

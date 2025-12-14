@@ -48,6 +48,25 @@ public class DatabaseManager {
         return customers;
     }
 
+    // READ client by ID
+    public static Customer getCustomerById(int id) throws SQLException {
+        String sql = "SELECT * FROM customer WHERE id = ?";
+        try (Connection conn = getConnection();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            ResultSet rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                return new Customer(
+                        rs.getInt("id"),
+                        rs.getString("name"),
+                        rs.getString("iin")
+                );
+            }
+            return null;
+        }
+    }
+
     // UPDATE client
     public static void updateCustomer(Customer customer) throws SQLException {
         String sql = "UPDATE customer SET name = ?, iin = ? WHERE id = ?";
